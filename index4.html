@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Soporte WhatsApp</title>
+
+<style>
+body{
+    margin:0;
+    background:#0b141a;
+    color:#e9edef;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:#202c33;
+    padding:25px;
+    border-radius:8px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.5);
+}
+
+h2{
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+p{
+    font-size:14px;
+    color:#8696a0;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#25d366;
+    border:none;
+    color:white;
+    font-size:14px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#susto{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+}
+
+#susto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box" id="inicio">
+    <h2>⚠️ Soporte de WhatsApp</h2>
+    <p>Tu cuenta ha sido limitada por actividad inusual.</p>
+    <p>Presiona continuar para verificar.</p>
+    <button onclick="boom()">Continuar</button>
+</div>
+
+<div id="susto">
+    <img src="foxy.png">
+    <audio id="audio" src="grito.mp3"></audio>
+</div>
+
+<script>
+function boom(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("susto").style.display="block";
+
+    let a = document.getElementById("audio");
+    a.volume = 1;
+    a.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
